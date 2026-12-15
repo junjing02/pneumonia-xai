@@ -1,0 +1,12 @@
+tensorflow>=2.16
+keras>=3.0
+numpy
+pandas
+scipy
+scikit-learn
+scikit-image
+opencv-python
+matplotlib
+pillow
+lime
+kagglehub
