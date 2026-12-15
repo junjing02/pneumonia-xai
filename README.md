@@ -2,6 +2,8 @@
 
 Binary classifier for chest X-rays (NORMAL vs PNEUMONIA). It compares three CNNs and uses Grad-CAM and LIME to check what the selected model looks at.
 
+Visual walkthrough: https://junjing02.github.io/pneumonia-xai/
+
 ## What it does
 
 - Loads the [Chest X-Ray Images (Pneumonia)](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia) dataset and checks it for unreadable files and duplicates.
@@ -23,6 +25,7 @@ notebooks/pneumonia_xai.ipynb      main notebook
 outputs/figures/                   saved plots and heatmaps
 outputs/tables/                    metrics, split manifest, comparison tables
 outputs/models/                    trained weights (not tracked, created on run)
+docs/index.html                    project walkthrough page (GitHub Pages)
 report/                            write-up
 requirements.txt
 ```
