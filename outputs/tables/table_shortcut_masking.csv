@@ -1,0 +1,4 @@
+condition,flipped_predictions,accuracy,recall,specificity,f1,roc_auc
+original,,0.84,0.997,0.577,0.886,0.976
+border blacked out,128.0,0.638,1.0,0.034,0.775,0.931
+centre blacked out,136.0,0.625,1.0,0.0,0.769,0.735

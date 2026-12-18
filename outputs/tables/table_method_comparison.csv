@@ -1,0 +1,9 @@
+,Grad-CAM,LIME
+type,"gradient-based, needs model internals","perturbation-based, model-agnostic"
+resolution,14x14 feature map,~60 SLIC superpixels
+time per image (s),0.068,12.44
+deterministic,yes (repeat diff 0),no; top-5 Jaccard across seeds = 0.69
+mean border share (cases),0.45,0.484
+deletion AUC (mean),0.842,0.867
+mean IoU top-20% (Grad-CAM vs LIME),0.269,0.269
+random-order deletion AUC,0.993,0.993

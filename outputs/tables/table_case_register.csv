@@ -1,0 +1,8 @@
+,file,label_name,subtype,p,pred,outcome,pred_name
+621,person97_bacteria_468.jpeg,PNEUMONIA,bacteria,1.0,1,TP,PNEUMONIA
+620,person96_bacteria_466.jpeg,PNEUMONIA,bacteria,1.0,1,TP,PNEUMONIA
+63,IM-0103-0001.jpeg,NORMAL,normal,0.0,0,TN,NORMAL
+43,IM-0070-0001.jpeg,NORMAL,normal,0.0,0,TN,NORMAL
+144,NORMAL2-IM-0256-0001.jpeg,NORMAL,normal,1.0,1,FP,PNEUMONIA
+45,IM-0073-0001.jpeg,NORMAL,normal,1.0,1,FP,PNEUMONIA
+391,person154_bacteria_728.jpeg,PNEUMONIA,bacteria,0.007,0,FN,NORMAL

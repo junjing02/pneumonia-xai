@@ -1,0 +1,4 @@
+comparison,mean_f1_diff,ci_low,ci_high,clear_difference
+M1 - M2,-0.011,-0.026,0.004,False
+M1 - M3,0.004,-0.009,0.017,False
+M2 - M3,0.015,0.002,0.028,True

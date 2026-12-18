@@ -1,0 +1,8 @@
+case,outcome,top5_jaccard,weight_spearman,mean_R2
+person97_bacteria_468.jpeg,TP,0.667,0.849,0.429
+person96_bacteria_466.jpeg,TP,0.778,0.839,0.398
+IM-0103-0001.jpeg,TN,0.587,0.911,0.685
+IM-0070-0001.jpeg,TN,0.508,0.941,0.657
+NORMAL2-IM-0256-0001.jpeg,FP,1.0,0.857,0.473
+IM-0073-0001.jpeg,FP,0.667,0.89,0.501
+person154_bacteria_728.jpeg,FN,0.619,0.965,0.827

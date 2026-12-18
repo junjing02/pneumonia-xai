@@ -1,0 +1,8 @@
+case,outcome,iou_top20,spearman,gradcam_border,lime_border
+person97_bacteria_468.jpeg,TP,0.287,0.277,0.319,0.513
+person96_bacteria_466.jpeg,TP,0.235,0.253,0.275,0.422
+IM-0103-0001.jpeg,TN,0.226,0.278,0.599,0.564
+IM-0070-0001.jpeg,TN,0.202,0.198,0.951,0.557
+NORMAL2-IM-0256-0001.jpeg,FP,0.529,0.435,0.306,0.412
+IM-0073-0001.jpeg,FP,0.228,0.342,0.395,0.426
+person154_bacteria_728.jpeg,FN,0.178,0.267,0.302,0.493

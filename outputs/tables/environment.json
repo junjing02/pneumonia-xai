@@ -1,0 +1,29 @@
+{
+ "python": "3.13.18",
+ "tensorflow": "2.21.0",
+ "keras": "3.15.1",
+ "numpy": "2.4.6",
+ "pandas": "2.2.3",
+ "scikit-learn": "1.6.1",
+ "scikit-image": "0.25.2",
+ "opencv": "5.1.0",
+ "matplotlib": "3.10.0",
+ "lime": "n/a",
+ "gpu": [
+  "/physical_device:GPU:0"
+ ],
+ "op_determinism": true,
+ "seed": 42,
+ "gpu_name": "Tesla T4",
+ "xai_model": "M2",
+ "thresholds": {
+  "M1": 0.46,
+  "M2": 0.21,
+  "M3": 0.39
+ },
+ "train_time_seconds": {
+  "M1": 2377.9,
+  "M2": 1015.8,
+  "M3": 975.0
+ }
+}

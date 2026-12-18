@@ -8,5 +8,5 @@ scikit-image
 opencv-python
 matplotlib
 pillow
-lime
+lime==0.2.0.1
 kagglehub

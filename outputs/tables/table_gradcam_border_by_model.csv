@@ -1,0 +1,4 @@
+model,layer,map_size,mean_border_share,uniform_expectation
+M1,last_conv_relu,28x28,0.164,0.354
+M2,block5_conv3,14x14,0.363,0.354
+M3,relu,7x7,0.328,0.354
