@@ -66,7 +66,7 @@ th{font-weight:600}
 <body>
 
 <nav aria-label="Sections">
-  <a href="#pipeline">Pipeline</a><a href="#data">Data and split</a><a href="#prep">Preprocessing</a><a href="#models">Models</a><a href="#f1">Threshold and F1</a><a href="#xai">Grad-CAM vs LIME</a><a href="#checks">Checks</a>
+  <a href="#pipeline">Pipeline</a><a href="#data">Data and split</a><a href="#prep">Preprocessing</a><a href="#models">Models</a><a href="#f1">Threshold and F1</a><a href="#xai">Grad-CAM vs LIME</a><a href="#checks">Checks</a><a href="#results">Results</a><a href="https://github.com/junjing02/pneumonia-xai/blob/main/report/XAI%20A3%20S2191824.pdf">Report (PDF)</a>
 </nav>
 
 <section class="band" id="pipeline">
@@ -114,7 +114,7 @@ th{font-weight:600}
   <div>
    <h1>Can a CNN spot pneumonia, and is it looking at the lungs?</h1>
    <p class="lead">Three models are trained on chest X-rays. The one with the best validation F1 is opened up with two explanation methods to see whether its reasoning is medically sensible.</p>
-   <p>NORMAL = 0, PNEUMONIA = 1. Real numbers come from running the notebook; the pictures on this page are schematics that show how each step works.</p>
+   <p>NORMAL = 0, PNEUMONIA = 1. The pictures in the first sections are schematics that show how each step works. The real results from the full run are in the <a href="#results">Results</a> section.</p>
   </div>
  </div>
 </section>
@@ -209,7 +209,7 @@ th{font-weight:600}
    <label for="del">Pixels blurred: <strong id="delv">0%</strong></label>
    <input id="del" type="range" min="0" max="50" step="5" value="0">
    <svg id="dc" viewBox="0 0 420 200" role="img" aria-label="Schematic deletion curves: Grad-CAM order drops the pneumonia probability faster than random order."></svg>
-   <p class="note">Curves are schematic. The real ones are in Figure 12 after the run.</p>
+   <p class="note">Curves are schematic. In the real run, the curves drop much less, and random blur pushes P(PNEUMONIA) up. See <a href="#results">Results</a>.</p>
    <h3 style="margin-top:18px">Shortcut check</h3>
    <p>X-rays carry text markers and edges near the border. The notebook measures how much heat falls in the outer 10% band, then blacks out the border (and, separately, the centre) and counts how many predictions flip. If the model still works with the lungs hidden, it is using shortcuts.</p>
   </div>
@@ -217,6 +217,67 @@ th{font-weight:600}
    <svg id="dx" viewBox="0 0 280 280" role="img" aria-label="Schematic X-ray with the most important cells blurred first, and the 10% border band outlined."></svg>
    <figcaption>Grey cells = blurred in Grad-CAM order. Dashed line = inner edge of the 10% border band.</figcaption>
   </figure>
+ </div>
+</section>
+
+<section class="band alt" id="results">
+ <div class="wrap">
+  <h2>Results from the full run</h2>
+  <p>One full run on Google Colab with a Tesla T4 GPU. The test set has 624 images (390 PNEUMONIA, 234 NORMAL). Each threshold comes from the validation set.</p>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Model</th><th>Threshold</th><th>Test F1 (95% CI)</th><th>Recall</th><th>Specificity</th><th>ROC-AUC</th></tr></thead>
+    <tbody>
+     <tr><td>M1 Small CNN</td><td>0.46</td><td>0.875 (0.852–0.897)</td><td>0.997</td><td>0.530</td><td>0.960</td></tr>
+     <tr><td><strong>M2 VGG16</strong></td><td>0.21</td><td><strong>0.886</strong> (0.863–0.907)</td><td>0.997</td><td>0.577</td><td>0.976</td></tr>
+     <tr><td>M3 DenseNet121</td><td>0.39</td><td>0.871 (0.848–0.894)</td><td>0.997</td><td>0.513</td><td>0.969</td></tr>
+     <tr><td>All-PNEUMONIA baseline</td><td>–</td><td>0.769</td><td>1.000</td><td>0.000</td><td>0.500</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="stats">
+   <div><strong>389 / 390</strong>pneumonia images found by M2</div>
+   <div><strong>99 / 234</strong>normal images called pneumonia</div>
+   <div><strong>0.991 → 0.886</strong>M2 F1, validation → test</div>
+  </div>
+  <p>M2 (VGG16) has the highest validation F1, so the two XAI methods explain M2. All three models catch almost every pneumonia case, but they give many false alarms. The drop from validation to test shows that the models do not transfer well to the test folder.</p>
+
+  <div class="grid2" style="margin-top:28px;align-items:start">
+   <figure>
+    <img src="https://raw.githubusercontent.com/junjing02/pneumonia-xai/main/outputs/figures/fig08_gradcam_mean_by_outcome.png" alt="Mean Grad-CAM heatmaps over the test set for true positives, true negatives, false positives and the false negative." loading="lazy" style="width:100%;height:auto">
+    <figcaption>Mean Grad-CAM (PNEUMONIA) by outcome. The heat sits on the centre of the chest for both true and false positives.</figcaption>
+   </figure>
+   <div>
+    <h3>What the explanations show</h3>
+    <p><strong>Grad-CAM:</strong> the PNEUMONIA evidence is on the mediastinum, the heart borders and the perihilar zones. False positives use the same central region. Some maps also show heat on image corners, shoulders and the "R" marker.</p>
+    <p><strong>LIME:</strong> clear lung fields count against PNEUMONIA. In all seven explained cases, background or edge superpixels are among the top five. The top five stay similar across seeds (mean Jaccard 0.69).</p>
+    <p><strong>Agreement:</strong> weak. The mean overlap (IoU) of the top-20% regions is 0.27.</p>
+   </div>
+  </div>
+
+  <div class="grid2" style="margin-top:28px;align-items:start">
+   <figure>
+    <img src="https://raw.githubusercontent.com/junjing02/pneumonia-xai/main/outputs/figures/fig12_deletion_curves.png" alt="Deletion curves: Grad-CAM and LIME orders lower the pneumonia probability a little, random order raises it to about 1." loading="lazy" style="width:100%;height:auto">
+    <figcaption>Deletion test on 20 images predicted as pneumonia. Lower is more faithful.</figcaption>
+   </figure>
+   <div>
+    <h3>Checks</h3>
+    <table>
+     <tbody>
+      <tr><td>Deletion AUC, Grad-CAM</td><td>0.842</td></tr>
+      <tr><td>Deletion AUC, LIME</td><td>0.867</td></tr>
+      <tr><td>Deletion AUC, random order</td><td>0.993</td></tr>
+      <tr><td>Images where both methods beat random</td><td>20 of 20</td></tr>
+      <tr><td>Specificity with border set to black</td><td>0.034</td></tr>
+      <tr><td>Specificity with centre set to black</td><td>0.000</td></tr>
+     </tbody>
+    </table>
+    <p style="margin-top:12px">Both methods find pixels that matter more than random pixels. But blur and black masks make the model call almost any image PNEUMONIA. The model reacts strongly to unusual inputs.</p>
+   </div>
+  </div>
+
+  <h3 style="margin-top:28px">Verdict</h3>
+  <p>The model has high sensitivity, but its logic is only partly reasonable. It is not ready for clinical use. Use it only as a second reader under radiologist control, after external validation. The <a href="https://github.com/junjing02/pneumonia-xai/blob/main/report/XAI%20A3%20S2191824.pdf">full report (PDF)</a> gives the case-by-case analysis.</p>
  </div>
 </section>
 
